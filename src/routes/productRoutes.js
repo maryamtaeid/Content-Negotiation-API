@@ -1,34 +1,8 @@
-const products = [
-  {
-    id: 1,
-    name: "Laptop",
-    category: "Electronics",
-    price: 999
-  },
-  {
-    id: 2,
-    name: "Book",
-    category: "Education",
-    price: 29
-  },
-  {
-    id: 3,
-    name: "Headphones",
-    category: "Electronics",
-    price: 79
-  },
-  {
-    id: 4,
-    name: "Coffee Mug",
-    category: "Kitchen",
-    price: 12
-  }
-];
+const express = require("express");
+const productController = require("../controllers/productController");
 
-function getAllProducts() {
-  return products;
-}
+const router = express.Router();
 
-module.exports = {
-  getAllProducts
-};
+router.get("/", productController.getProducts);
+
+module.exports = router;
