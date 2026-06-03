@@ -1,0 +1,107 @@
+openapi: 3.0.0
+info:
+  title: Content Negotiation Product API
+  version: 1.0.0
+  description: >
+    A simple REST API that demonstrates content negotiation.
+    The same product resource can be returned as JSON, CSV, HTML, or XML
+    depending on the Accept header.
+
+servers:
+  - url: http://localhost:3000
+    description: Local development server
+
+paths:
+  /:
+    get:
+      summary: Welcome endpoint
+      responses:
+        "200":
+          description: Welcome message
+
+  /api/v1/status:
+    get:
+      summary: Check API status
+      responses:
+        "200":
+          description: API is running
+          content:
+            application/json:
+              example:
+                status: ok
+                message: Content Negotiation API is running
+
+  /api/v1/products:
+    get:
+      summary: Get all products with content negotiation
+      description: >
+        Returns the same product data in different formats depending on
+        the Accept header sent by the client.
+      parameters:
+        - in: header
+          name: Accept
+          required: false
+          schema:
+            type: string
+            enum:
+              - application/json
+              - text/csv
+              - text/html
+              - application/xml
+          description: Desired response format.
+      responses:
+        "200":
+          description: Product list returned in the requested format
+          content:
+            application/json:
+              example:
+                - id: 1
+                  name: Laptop
+                  category: Electronics
+                  price: 999
+            text/csv:
+              example: |
+                id,name,category,price
+                1,Laptop,Electronics,999
+            text/html:
+              example: |
+                <html>
+                  <body>
+                    <h1>Product List</h1>
+                  </body>
+                </html>
+            application/xml:
+              example: |
+                <?xml version="1.0" encoding="UTF-8"?>
+                <products>
+                  <product>
+                    <id>1</id>
+                    <name>Laptop</name>
+                    <category>Electronics</category>
+                    <price>999</price>
+                  </product>
+                </products>
+        "406":
+          description: Requested response format is not supported
+          content:
+            application/json:
+              example:
+                error: Not Acceptable
+                message: Requested response format is not supported.
+                supportedFormats:
+                  - application/json
+                  - text/csv
+                  - text/html
+                  - application/xml
+
+  /api/v1/unknown:
+    get:
+      summary: Example unknown route
+      responses:
+        "404":
+          description: Endpoint does not exist
+          content:
+            application/json:
+              example:
+                error: Not Found
+                message: The requested endpoint does not exist
