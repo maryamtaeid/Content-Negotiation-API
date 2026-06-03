@@ -1,6 +1,8 @@
 const express = require("express");
 const helmet = require("helmet");
 const cors = require("cors");
+const swaggerUi = require("swagger-ui-express");
+const YAML = require("yamljs");
 
 const productRoutes = require("./routes/productRoutes");
 const {
@@ -8,11 +10,15 @@ const {
   errorHandler
 } = require("./middleware/errorHandler");
 
+const swaggerDocument = YAML.load("./src/docs/openapi.yaml");
+
 const app = express();
 
 app.use(helmet());
 app.use(cors());
 app.use(express.json());
+
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 app.get("/", (req, res) => {
   res.json({
