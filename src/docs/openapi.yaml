@@ -94,14 +94,3 @@ paths:
                   - text/html
                   - application/xml
 
-  /api/v1/unknown:
-    get:
-      summary: Example unknown route
-      responses:
-        "404":
-          description: Endpoint does not exist
-          content:
-            application/json:
-              example:
-                error: Not Found
-                message: The requested endpoint does not exist
